@@ -1,8 +1,6 @@
 using System.Globalization;
-using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Maui;
 using Microsoft.Maui.Hosting;
-using PROCAN.Movil.Services;
 
 namespace PROCAN.Movil;
 
@@ -10,13 +8,19 @@ public static class MauiProgram
 {
     public static MauiApp CreateMauiApp()
     {
-        var culture = CultureInfo.GetCultureInfo("es-BO");
-        CultureInfo.DefaultThreadCurrentCulture = culture;
-        CultureInfo.DefaultThreadCurrentUICulture = culture;
+        try
+        {
+            var culture = CultureInfo.GetCultureInfo("es-BO");
+            CultureInfo.DefaultThreadCurrentCulture = culture;
+            CultureInfo.DefaultThreadCurrentUICulture = culture;
+        }
+        catch (CultureNotFoundException)
+        {
+            // Keep the device culture if the runtime does not include this locale.
+        }
 
         var builder = MauiApp.CreateBuilder();
         builder.UseMauiApp<App>();
-        builder.Services.AddSingleton<LocalDatabase>();
         return builder.Build();
     }
 }
