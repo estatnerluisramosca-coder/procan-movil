@@ -1,12 +1,11 @@
 using Microsoft.Maui.Controls;
 using Microsoft.Maui.Graphics;
-using PROCAN.Movil.Services;
+using Microsoft.Maui.Storage;
 
 namespace PROCAN.Movil.Pages;
 
 public sealed class OnboardingPage : ContentPage
 {
-    private readonly LocalDatabase _database = App.Database;
     private bool _saving;
 
     public OnboardingPage()
@@ -81,9 +80,11 @@ public sealed class OnboardingPage : ContentPage
         _saving = true;
         try
         {
-            await _database.SaveProfileAsync(type);
+            await App.Database.SaveProfileAsync(type);
             App.BusinessType = type;
-            Application.Current!.MainPage = new AppShell();
+            Preferences.Set("procan.business_type", type);
+            if (this.Window is { } window)
+                window.Page = new AppShell();
         }
         catch (Exception ex)
         {
