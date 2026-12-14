@@ -53,33 +53,40 @@ public sealed class HomePage : ContentPage
     protected override async void OnAppearing()
     {
         base.OnAppearing();
-        var products = await App.Database.GetProductsAsync();
-        var sales = await App.Database.GetSalesAsync();
-        var today = sales.Where(x => x.SoldAt.Date == DateTime.Today).ToList();
-        _products.Text = products.Count.ToString("N0");
-        _stock.Text = products.Count(x => x.Stock > 0).ToString("N0");
-        _sales.Text = today.Count.ToString("N0");
-        _income.Text = Ui.Money(today.Sum(x => x.TotalCents));
-        _recent.Clear();
-        if (sales.Count == 0)
-            _recent.Add(Ui.Text("Todavía no hay ventas. Cuando registres una, aparecerá aquí.", 16, Ui.Muted));
-        else
-            foreach (var sale in sales.Take(3))
-            {
-                var details = new VerticalStackLayout
+        try
+        {
+            var products = await App.Database.GetProductsAsync();
+            var sales = await App.Database.GetSalesAsync();
+            var today = sales.Where(x => x.SoldAt.Date == DateTime.Today).ToList();
+            _products.Text = products.Count.ToString("N0");
+            _stock.Text = products.Count(x => x.Stock > 0).ToString("N0");
+            _sales.Text = today.Count.ToString("N0");
+            _income.Text = Ui.Money(today.Sum(x => x.TotalCents));
+            _recent.Clear();
+            if (sales.Count == 0)
+                _recent.Add(Ui.Text("Todavía no hay ventas. Cuando registres una, aparecerá aquí.", 16, Ui.Muted));
+            else
+                foreach (var sale in sales.Take(3))
                 {
-                    Spacing = 3,
-                    Children =
+                    var details = new VerticalStackLayout
                     {
-                        Ui.Text(sale.ProductName, 16, Ui.Ink, true),
-                        Ui.Text($"{BusinessRules.FormatQuantity(sale.Quantity)} {sale.Unit}  ·  {sale.SoldAt:HH:mm}", 14, Ui.Muted)
-                    }
-                };
-                var row = new Grid { ColumnDefinitions = { new ColumnDefinition { Width = GridLength.Star }, new ColumnDefinition { Width = GridLength.Auto } }, ColumnSpacing = 8 };
-                row.Add(details, 0, 0);
-                row.Add(Ui.Text(Ui.Money(sale.TotalCents), 16, Ui.Ink, true), 1, 0);
-                _recent.Add(row);
-            }
+                        Spacing = 3,
+                        Children =
+                        {
+                            Ui.Text(sale.ProductName, 16, Ui.Ink, true),
+                            Ui.Text($"{BusinessRules.FormatQuantity(sale.Quantity)} {sale.Unit}  ·  {sale.SoldAt:HH:mm}", 14, Ui.Muted)
+                        }
+                    };
+                    var row = new Grid { ColumnDefinitions = { new ColumnDefinition { Width = GridLength.Star }, new ColumnDefinition { Width = GridLength.Auto } }, ColumnSpacing = 8 };
+                    row.Add(details, 0, 0);
+                    row.Add(Ui.Text(Ui.Money(sale.TotalCents), 16, Ui.Ink, true), 1, 0);
+                    _recent.Add(row);
+                }
+        }
+        catch (Exception ex)
+        {
+            await Ui.ShowError(this, $"No se pudo leer la base local. Detalle: {ex.GetBaseException().Message}");
+        }
     }
 
     private static View Metric(string title, Label value, Color accent)
