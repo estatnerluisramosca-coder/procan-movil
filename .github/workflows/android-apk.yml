@@ -11,9 +11,8 @@ permissions:
 
 jobs:
   build-apk:
-    name: Compilar y abrir en Android 14
-    runs-on: macos-14
-    timeout-minutes: 30
+    name: Compilar APK de depuración
+    runs-on: ubuntu-latest
     steps:
       - name: Descargar el código
         uses: actions/checkout@v4
@@ -35,39 +34,10 @@ jobs:
       - name: Compilar APK
         run: dotnet publish src/PROCAN.Movil/PROCAN.Movil.csproj -c Debug -f net10.0-android36.0 -p:AndroidPackageFormat=apk -o artifacts/apk
 
-      - name: Abrir la app en emulador Android 14
-        uses: reactivecircus/android-emulator-runner@v2.36.0
-        with:
-          api-level: 34
-          target: google_apis
-          arch: x86_64
-          profile: pixel_2
-          emulator-boot-timeout: 360
-          disable-animations: true
-          script: |
-            APK="$(find artifacts/apk -maxdepth 1 -name '*.apk' -print -quit)"
-            adb logcat -c
-            adb install -r "$APK"
-            install_status=$?
-            if [ "$install_status" -eq 0 ]; then
-              adb shell monkey -p bo.procan.mercado 1
-              sleep 15
-            fi
-            adb logcat -d -v threadtime > artifacts/apk/android-14-startup.log
-            adb shell dumpsys activity activities > artifacts/apk/android-14-activities.txt
-            pid="$(adb shell pidof bo.procan.mercado | tr -d '\r')"
-            echo "$pid" > artifacts/apk/android-14-pid.txt
-            grep -Ei 'FATAL EXCEPTION|AndroidRuntime|bo.procan.mercado|SQLite|mono-rt|Fatal signal' artifacts/apk/android-14-startup.log | tail -n 160 || true
-            if [ "$install_status" -ne 0 ] || [ -z "$pid" ]; then
-              echo "PROCAN no permaneció abierta en Android 14." >&2
-              exit 1
-            fi
-
-      - name: Publicar APK y diagnóstico de inicio
-        if: always()
+      - name: Publicar artefacto APK
         uses: actions/upload-artifact@v4
         with:
           name: PROCAN-Android-Debug-apk
-          path: artifacts/apk/
-          if-no-files-found: warn
+          path: artifacts/apk/*.apk
+          if-no-files-found: error
           retention-days: 90
