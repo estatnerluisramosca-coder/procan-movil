@@ -4,6 +4,8 @@ Los cambios se registran por versión y en orden cronológico inverso.
 
 ## [0.2.0] - 2026-12-14
 
+- Corrección de compatibilidad con .NET MAUI 10 en teclados numéricos y filtros de fecha.
+- Actualización de sqlite-net-pcl para retirar la versión antigua de SQLite que generaba una alerta de seguridad.
 - Organización del código móvil existente bajo src/PROCAN.Movil/.
 - Documentación de alcance, requisitos, arquitectura, datos, planificación y uso.
 - Preparación del flujo de GitHub Actions para generar un APK de depuración.

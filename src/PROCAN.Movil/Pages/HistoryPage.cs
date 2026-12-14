@@ -51,13 +51,15 @@ public sealed class HistoryPage : ContentPage
         var rows = _all.Where(x => x.ProductName.Contains(filter, StringComparison.CurrentCultureIgnoreCase)).ToList();
         if (_filterDates.IsToggled)
         {
-            if (_from.Date.Date > _to.Date.Date)
+            var fromDate = (_from.Date ?? DateTime.Today.AddDays(-30)).Date;
+            var toDate = (_to.Date ?? DateTime.Today).Date;
+            if (fromDate > toDate)
             {
                 _summary.Text = "La fecha inicial debe ser anterior a la fecha final.";
                 _list.Clear();
                 return;
             }
-            rows = rows.Where(x => x.SoldAt.Date >= _from.Date.Date && x.SoldAt.Date <= _to.Date.Date).ToList();
+            rows = rows.Where(x => x.SoldAt.Date >= fromDate && x.SoldAt.Date <= toDate).ToList();
         }
         _summary.Text = $"{rows.Count} venta(s)\n{BusinessRules.FormatQuantity(rows.Sum(x => x.Quantity))} cantidades de varias medidas  ·  {Ui.Money(rows.Sum(x => x.TotalCents))}";
         _list.Clear();

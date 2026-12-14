@@ -14,8 +14,8 @@ public sealed class SalePage : ContentPage
     private readonly Label _priceStock = Ui.Text("Primero elige un producto", 15, Ui.Muted);
     private readonly Picker _saleUnit = new() { Title = "Elige una medida", FontSize = 18, HeightRequest = 58, BackgroundColor = Ui.Paper, TextColor = Ui.Ink };
     private readonly Entry _customUnit = new() { Placeholder = "Escribe otra medida", FontSize = 18, HeightRequest = 56, BackgroundColor = Ui.Paper, TextColor = Ui.Ink, IsVisible = false };
-    private readonly Entry _salePrice = new() { Placeholder = "Ej. 8,50", Keyboard = Keyboard.Decimal, FontSize = 19, HeightRequest = 58, BackgroundColor = Ui.Paper, TextColor = Ui.Ink };
-    private readonly Entry _quantityEntry = new() { Text = "1", Keyboard = Keyboard.Decimal, FontSize = 26, HeightRequest = 60, HorizontalTextAlignment = TextAlignment.Center, BackgroundColor = Ui.Paper, TextColor = Ui.Ink };
+    private readonly Entry _salePrice = new() { Placeholder = "Ej. 8,50", Keyboard = Keyboard.Numeric, FontSize = 19, HeightRequest = 58, BackgroundColor = Ui.Paper, TextColor = Ui.Ink };
+    private readonly Entry _quantityEntry = new() { Text = "1", Keyboard = Keyboard.Numeric, FontSize = 26, HeightRequest = 60, HorizontalTextAlignment = TextAlignment.Center, BackgroundColor = Ui.Paper, TextColor = Ui.Ink };
     private readonly Label _quantityHint = Ui.Text("Cantidad", 14, Ui.Muted);
     private readonly Label _total = Ui.Text("Bs 0,00", 30, Ui.Ink, true);
     private List<Product> _products = new();

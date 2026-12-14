@@ -107,7 +107,7 @@ internal sealed class ProductFormPage : ContentPage
     private readonly bool _saleDetailsAtSale;
     private readonly bool _allowsFractions;
     private readonly Entry _name = new() { Placeholder = "Ej. Tomate", FontSize = 19, HeightRequest = 58, BackgroundColor = Ui.Paper, TextColor = Ui.Ink };
-    private readonly Entry _price = new() { Placeholder = "Ej. 5,50", Keyboard = Keyboard.Decimal, FontSize = 19, HeightRequest = 58, BackgroundColor = Ui.Paper, TextColor = Ui.Ink };
+    private readonly Entry _price = new() { Placeholder = "Ej. 5,50", Keyboard = Keyboard.Numeric, FontSize = 19, HeightRequest = 58, BackgroundColor = Ui.Paper, TextColor = Ui.Ink };
     private readonly Entry _stock = new() { Placeholder = "Ej. 10", Keyboard = Keyboard.Numeric, FontSize = 19, HeightRequest = 58, BackgroundColor = Ui.Paper, TextColor = Ui.Ink };
     private readonly Entry _customUnit = new() { Placeholder = "Escribe la medida", FontSize = 18, HeightRequest = 56, BackgroundColor = Ui.Paper, TextColor = Ui.Ink, IsVisible = false };
     private readonly Picker _unit = new() { Title = "Elige una medida", FontSize = 18, HeightRequest = 58, BackgroundColor = Ui.Paper, TextColor = Ui.Ink };
