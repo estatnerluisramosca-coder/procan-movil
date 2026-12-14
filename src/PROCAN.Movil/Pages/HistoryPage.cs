@@ -41,8 +41,15 @@ public sealed class HistoryPage : ContentPage
     protected override async void OnAppearing()
     {
         base.OnAppearing();
-        _all = await App.Database.GetSalesAsync();
-        Render();
+        try
+        {
+            _all = await App.Database.GetSalesAsync();
+            Render();
+        }
+        catch (Exception ex)
+        {
+            await Ui.ShowError(this, $"No se pudo leer el historial local. Detalle: {ex.GetBaseException().Message}");
+        }
     }
 
     private void Render()
