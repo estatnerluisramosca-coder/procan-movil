@@ -10,7 +10,6 @@ public static class MauiProgram
 {
     public static MauiApp CreateMauiApp()
     {
-        SQLitePCL.Batteries_V2.Init();
         var culture = CultureInfo.GetCultureInfo("es-BO");
         CultureInfo.DefaultThreadCurrentCulture = culture;
         CultureInfo.DefaultThreadCurrentUICulture = culture;
