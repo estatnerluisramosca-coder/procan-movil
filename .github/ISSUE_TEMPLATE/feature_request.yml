@@ -1,0 +1,26 @@
+name: Proponer una mejora
+description: Describir una necesidad de comerciantes o del equipo
+title: "[Mejora]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: Necesidad
+      description: ¿Qué tarea del puesto se quiere facilitar?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Propuesta
+      description: ¿Cómo debería ayudar la app?
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Cómo comprobarlo
+      description: Escribe un resultado verificable.
+    validations:
+      required: true

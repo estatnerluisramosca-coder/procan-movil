@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PROCAN.Movil.App">
+    <Application.Resources>
+        <ResourceDictionary>
+            <Color x:Key="Ink">#24211F</Color>
+            <Color x:Key="Cream">#F7F1E7</Color>
+            <Color x:Key="Paper">#FFFCF6</Color>
+            <Color x:Key="Terracotta">#B95035</Color>
+            <Color x:Key="Turquoise">#087F83</Color>
+            <Color x:Key="Sun">#F2B544</Color>
+            <Color x:Key="Berry">#BE3F74</Color>
+            <Color x:Key="Muted">#6F6961</Color>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

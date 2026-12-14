@@ -1,0 +1,33 @@
+# .NET / Visual Studio
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+*.cache
+*.log
+
+# Android outputs and signing material
+artifacts/
+*.apk
+*.aab
+*.keystore
+*.jks
+*.p12
+*.pfx
+
+# Local app data, secrets, and environment files
+*.db
+*.db3
+*.sqlite
+*.sqlite3
+.env
+.env.*
+!.env.example
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini

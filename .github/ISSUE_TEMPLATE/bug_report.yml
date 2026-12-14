@@ -1,0 +1,31 @@
+name: Reportar un error
+description: Registrar un problema reproducible en PROCAN
+title: "[Error]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: ¿Qué ocurrió?
+      description: Describe el resultado observado sin incluir datos personales.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Pasos para reproducir
+      placeholder: "1. Abrir ... 2. Seleccionar ... 3. Confirmar ..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: ¿Qué esperabas que ocurriera?
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Modelo del teléfono y versión de Android
+    validations:
+      required: false
