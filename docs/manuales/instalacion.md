@@ -18,7 +18,7 @@ La compilación no requiere arrancar un emulador. Para probar en emulador se nec
 
 1. En GitHub abre **Actions**.
 2. Ejecuta **Build Android APK** mediante **Run workflow**; también corre al enviar cambios a main.
-3. Cuando la ejecución termine en verde, abre el resumen de la ejecución y descarga el artefacto **PROCAN-Android-Debug-apk**.
+3. Cuando la ejecución termine en verde, abre el resumen de la ejecución y descarga el artefacto **PROCAN-Android-Debug-apk**. El artefacto se conserva hasta 90 días.
 4. Extrae el ZIP del artefacto y copia el APK al teléfono.
 
 El workflow compila en un runner Linux y no depende del Windows donde se edita el proyecto. La primera ejecución puede tardar mientras instala el workload y restaura paquetes.

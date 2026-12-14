@@ -10,7 +10,7 @@ PROCAN ayuda a pequeños puestos a anotar existencias y ventas desde un teléfon
 
 ## Estado
 
-Prototipo móvil, versión **0.2.0**. El código conserva el trabajo existente. El APK todavía requiere una compilación y prueba en un dispositivo Android; el flujo de GitHub Actions de este repositorio está preparado para producir un APK de depuración.
+Prototipo móvil, versión **0.2.0**. El APK de depuración se compiló correctamente en GitHub Actions sobre Linux. Falta instalarlo y probar los flujos de uso en un teléfono Android.
 
 ## Funciones implementadas en el código
 
@@ -35,9 +35,9 @@ Las medidas y reglas de descuento están descritas en [requisitos](docs/requisit
 
 Para abrir el proyecto en Visual Studio, abre PROCAN.Movil.sln. Para compilar localmente en Windows, ejecuta scripts/build-apk-debug.cmd.
 
-También se puede iniciar una compilación en GitHub Actions desde **Actions → Build Android APK → Run workflow**. Al terminar correctamente, descarga el artefacto **PROCAN-Android-Debug-apk**. El APK de depuración sirve para instalar y probar; para distribuir una versión Release se debe configurar una firma de publicación sin subir claves al repositorio.
+También se puede iniciar una compilación en GitHub Actions desde [Actions](https://github.com/estatnerluisramosca-coder/procan-movil/actions) → **Build Android APK** → **Run workflow**. Al terminar correctamente, abre la ejecución y descarga el artefacto **PROCAN-Android-Debug-apk**. El artefacto se conserva hasta 90 días. El APK de depuración sirve para instalar y probar; para distribuir una versión Release se debe configurar una firma de publicación sin subir claves al repositorio.
 
-El APK aún no se encuentra publicado en este repositorio.
+El APK se entrega como artefacto de GitHub Actions, separado del código fuente.
 
 ## Documentación
 

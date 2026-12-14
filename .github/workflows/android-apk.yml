@@ -40,4 +40,4 @@ jobs:
           name: PROCAN-Android-Debug-apk
           path: artifacts/apk/*.apk
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 90
