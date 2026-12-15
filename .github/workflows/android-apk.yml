@@ -28,6 +28,9 @@ jobs:
         with:
           dotnet-version: 10.0.x
 
+      - name: Ejecutar pruebas unitarias de reglas de negocio
+        run: dotnet test tests/PROCAN.Movil.Tests/PROCAN.Movil.Tests.csproj --configuration Release
+
       - name: Instalar workload Android de MAUI
         run: dotnet workload install maui-android
 
@@ -41,3 +44,16 @@ jobs:
           path: artifacts/apk/*.apk
           if-no-files-found: error
           retention-days: 90
+
+  build-windows-preview:
+    name: Compilar visor de Windows Forms
+    runs-on: windows-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Preparar MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Compilar el visor Windows
+        run: msbuild src/PROCAN.Visor/PROCAN.Visor.sln -property:Configuration=Release -verbosity:minimal

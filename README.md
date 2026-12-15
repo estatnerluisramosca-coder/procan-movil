@@ -10,7 +10,7 @@ PROCAN ayuda a pequeños puestos a anotar existencias y ventas desde un teléfon
 
 ## Estado
 
-Prototipo móvil, versión **0.2.0**. La compilación Android de GitHub Actions pasó en el [run #10](https://github.com/estatnerluisramosca-coder/procan-movil/actions/runs/49549716091). En un teléfono físico se reportó que la app se cierra durante el arranque; la causa todavía no está identificada y los flujos de aceptación siguen pendientes.
+Prototipo móvil, versión **0.2.0**. La compilación Android pasó en GitHub Actions, pero en un teléfono físico se reportó que la app se cierra durante el arranque. La causa sigue sin identificarse y los flujos de aceptación del teléfono continúan pendientes. Las pruebas unitarias de reglas y la compilación del visor de Windows se ejecutan en GitHub Actions.
 
 ## Funciones implementadas en el código
 
@@ -19,9 +19,11 @@ Prototipo móvil, versión **0.2.0**. La compilación Android de GitHub Actions 
 - Verduras y frutas: producto con medida, precio y existencias; ventas con cantidades fraccionarias.
 - Ropa y electrodomésticos: inventario de artículos enteros; la medida y el precio se eligen al vender.
 - Historial de ventas y resumen en Inicio.
-- Persistencia local SQLite al confirmar productos, perfil y ventas. No hay cuenta, servidor ni sincronización entre teléfonos.
+- Persistencia local SQLite al confirmar productos, perfil y ventas, implementada en el código; la permanencia de datos debe confirmarse con una prueba funcional en Android. No hay cuenta, servidor ni sincronización entre teléfonos.
 
 Las medidas y reglas de descuento están descritas en [requisitos](docs/requisitos.md) y [modelo de datos](docs/modelo-de-datos.md).
+
+La lógica de las medidas tiene pruebas unitarias en [tests](tests/PROCAN.Movil.Tests/); su último resultado debe consultarse en GitHub Actions. Las pruebas no equivalen a una aceptación de la app en un teléfono.
 
 ## Tecnologías y requisitos
 
@@ -51,8 +53,19 @@ El código de la vista previa de escritorio está en [src/PROCAN.Visor](src/PROC
 - [Modelo de datos](docs/modelo-de-datos.md)
 - [Planificación](docs/planificacion/planificacion.md), [Gantt](docs/planificacion/gantt.md) y [seguimiento](docs/planificacion/seguimiento.md)
 - [Diagramas](docs/diagramas/)
-- Manuales: [instalación](docs/manuales/instalacion.md) y [uso](docs/manuales/usuario.md)
+- Manuales: [instalación](docs/manuales/instalacion.md), [uso](docs/manuales/usuario.md) y [guía técnica y de despliegue](docs/manuales/guia-tecnica-despliegue.md)
+- [Guía técnica y de despliegue](docs/manuales/guia-tecnica-despliegue.md)
+- [Informe QA y aceptación](docs/qa/informe-qa-aceptacion.md)
+- [Presentación para defensa (PPTX)](docs/presentacion/PROCAN-defensa.pptx) y [guion](docs/presentacion/defensa-tecnica.md)
+- [Aportes individuales](docs/equipo/aportes-individuales.md)
+- [Lista de cierre y publicación v1.0.0](docs/release-checklist.md)
 - [Integrantes y roles](docs/equipo/integrantes-y-roles.md) y [acuerdos de trabajo](docs/equipo/acuerdos-de-trabajo.md)
+
+## Entrega del Hito 5
+
+- La versión `v1.0.0` no está publicada: primero deben aprobarse las pruebas funcionales en Android y resolverse el cierre al iniciar.
+- El video comercial de 3–5 minutos queda pendiente de incorporación por el integrante que lo realizará. El guion de defensa técnica sí está en la documentación.
+- Los nombres del equipo, responsables y aportes individuales deben completarse con información verificada por el propio equipo.
 
 ## Equipo
 

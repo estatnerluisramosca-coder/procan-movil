@@ -1,6 +1,14 @@
 # Pruebas
 
-No hay un proyecto de pruebas automatizadas en el código actual. Este archivo registra verificaciones manuales pendientes sin inventar una cobertura automatizada.
+Las pruebas unitarias de `BusinessRules` están en `PROCAN.Movil.Tests/` y se ejecutan en GitHub Actions. Cubren reglas aisladas de conversión de unidades, giros y cantidades fraccionarias; no prueban controles visuales, SQLite, instalación ni ejecución en teléfonos.
+
+Ejecutar localmente desde la raíz:
+
+```powershell
+dotnet test tests/PROCAN.Movil.Tests/PROCAN.Movil.Tests.csproj --configuration Release
+```
+
+El plan y los resultados de aceptación en Android están en [el informe QA](../docs/qa/informe-qa-aceptacion.md). No se debe afirmar aceptación funcional hasta ejecutar esos casos en un teléfono.
 
 ## Casos de aceptación para una prueba en Android
 
@@ -14,4 +22,4 @@ No hay un proyecto de pruebas automatizadas en el código actual. Este archivo r
 - Repetir la validación para electrodomésticos y Otro.
 - Anotar dispositivo, versión Android, resultado y evidencia sin datos personales.
 
-Registrar los resultados en un Issue o en docs/planificacion/seguimiento.md.
+Registrar los resultados en un Issue, el informe QA o `docs/planificacion/seguimiento.md`.

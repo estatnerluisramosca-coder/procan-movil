@@ -2,6 +2,13 @@
 
 Los cambios se registran por versión y en orden cronológico inverso.
 
+## [Sin publicar] - 2026-12-15
+
+- Se añadieron pruebas unitarias para los factores de venta, giro y cantidades fraccionarias.
+- GitHub Actions compila también la vista previa WinForms y ejecuta las pruebas unitarias.
+- Se amplió el manual de usuario y se agregaron la guía técnica, el informe QA, la guía de defensa, la plantilla de aportes y la lista de publicación.
+- La aceptación Android sigue pendiente por el cierre al iniciar reportado en el HONOR X6b; no se publicó `v1.0.0`.
+
 ## [0.2.0] - 2026-12-14
 
 - Corrección de compatibilidad con .NET MAUI 10 en teclados numéricos y filtros de fecha.
