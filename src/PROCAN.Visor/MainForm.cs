@@ -437,6 +437,7 @@ namespace PROCAN.Visor
         {
             if (!ChooseSaleUnitAtSale) return 1m;
             if (unit == "Par") return 2m;
+            if (unit == "Cuarta") return 3m;
             if (unit == "Media docena") return 6m;
             if (unit == "Docena") return 12m;
             return 1m;

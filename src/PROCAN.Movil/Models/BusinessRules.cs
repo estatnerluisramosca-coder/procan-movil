@@ -20,6 +20,7 @@ public static class BusinessRules
         return unit switch
         {
             "Par" => 2m,
+            "Cuarta" => 3m,
             "Media docena" => 6m,
             "Docena" => 12m,
             _ => 1m

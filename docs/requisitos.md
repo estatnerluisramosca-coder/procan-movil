@@ -11,7 +11,7 @@ Los requisitos describen el comportamiento implementado en el código actual. La
 | RF-03 | El inventario inicia vacío y permite al comerciante registrar sus propios productos. | Implementado |
 | RF-04 | En verduras y frutas, cada producto registra medida, precio y existencias; la venta acepta cantidades fraccionarias de hasta tres decimales. | Implementado |
 | RF-05 | En ropa y electrodomésticos, el alta registra nombre y existencias enteras; la medida y el precio se eligen al vender. | Implementado |
-| RF-06 | En ventas de ropa, Par descuenta dos artículos, Media docena seis y Docena doce; las demás medidas descuentan una unidad por cantidad. | Implementado |
+| RF-06 | En ventas de ropa, Par descuenta dos artículos, Cuarta tres, Media docena seis y Docena doce; las demás medidas descuentan una unidad por cantidad. | Implementado |
 | RF-07 | La venta requiere cantidad positiva, precio positivo y existencias suficientes. | Implementado |
 | RF-08 | La venta muestra una confirmación antes de guardar y descontar existencias. | Implementado |
 | RF-09 | Tras confirmar, la app guarda la venta y actualiza las existencias en una transacción local. | Implementado |

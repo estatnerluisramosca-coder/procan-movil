@@ -15,7 +15,7 @@ En **Productos**, crea los artículos que realmente vende el puesto. El inventar
 
 En **Vender**, selecciona el producto, indica medida, cantidad y precio cuando el giro lo requiera, revisa el total y confirma. La confirmación registra la venta y descuenta existencias.
 
-Para verduras y frutas se admiten cantidades fraccionarias. Para ropa y electrodomésticos la cantidad vendida debe ser entera; las medidas Par, Media docena y Docena aplican los factores definidos en Models/BusinessRules.cs.
+Para verduras y frutas se admiten cantidades fraccionarias. Para ropa y electrodomésticos la cantidad vendida debe ser entera; las medidas Par, Cuarta, Media docena y Docena aplican los factores definidos en Models/BusinessRules.cs: 2, 3, 6 y 12 artículos, respectivamente.
 
 ## Consultar registros
 

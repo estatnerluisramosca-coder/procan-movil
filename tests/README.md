@@ -8,7 +8,7 @@ No hay un proyecto de pruebas automatizadas en el código actual. Este archivo r
 - Cerrar y reabrir la app; comprobar que el giro seleccionado continúa guardado.
 - Crear productos propios; comprobar que no aparece un catálogo prefijado.
 - Vender una cantidad fraccionaria de verdura/fruta y comprobar el total y existencias.
-- Vender ropa por Unidad, Par, Cuarta, Media docena y Docena, verificando descuento de inventario.
+- Vender ropa por Unidad, Par, Cuarta, Media docena y Docena; verificar que una unidad descuente 1, un par 2, una cuarta 3, media docena 6 y una docena 12 artículos.
 - Intentar vender más de las existencias y confirmar que no se guarda la venta.
 - Confirmar una venta; cerrar/reabrir y comprobar historial y existencias.
 - Repetir la validación para electrodomésticos y Otro.
