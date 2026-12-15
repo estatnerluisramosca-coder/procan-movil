@@ -39,6 +39,10 @@ También se puede iniciar una compilación en GitHub Actions desde [Actions](htt
 
 El APK se entrega como artefacto de GitHub Actions, separado del código fuente.
 
+## Vista previa en Windows
+
+El código de la vista previa de escritorio está en [src/PROCAN.Visor](src/PROCAN.Visor/README.md). Es un proyecto independiente de Windows Forms para revisar la interfaz desde Visual Studio en Windows, sin emulador Android. Abre `src/PROCAN.Visor/PROCAN.Visor.sln` y ejecuta con **F5**. Esta vista previa usa datos temporales en memoria: no es la app móvil y no comparte sus datos SQLite.
+
 ## Documentación
 
 - [Visión y alcance](docs/vision-y-alcance.md)
