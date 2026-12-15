@@ -67,7 +67,25 @@ namespace PROCAN.Visor
             string logoPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Assets", "llama_procan.png");
             if (File.Exists(logoPath))
             {
-                brandImage.Image = Image.FromFile(logoPath);
+                try
+                {
+                    using (Image sourceLogo = Image.FromFile(logoPath))
+                        brandImage.Image = new Bitmap(sourceLogo);
+                }
+                catch (ArgumentException)
+                {
+                    // If the optional logo is unreadable, keep the interface usable without it.
+                    brandImage.Image = null;
+                }
+                catch (OutOfMemoryException)
+                {
+                    // GDI+ also uses this exception for an invalid or truncated image file.
+                    brandImage.Image = null;
+                }
+            }
+
+            if (brandImage.Image != null)
+            {
                 brandImage.SizeMode = PictureBoxSizeMode.Zoom;
                 brandImage.Size = new Size(66, 78);
                 brandImage.Location = new Point(ClientSize.Width - 82, 4);
