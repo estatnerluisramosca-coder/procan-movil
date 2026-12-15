@@ -2,7 +2,7 @@
 
 ## Vista general
 
-La solución es una aplicación .NET MAUI de un solo proyecto dirigida a Android. Las páginas usan controles MAUI y lógica de interfaz en C# code-behind. App inicializa el acceso a datos y decide si mostrar el cuestionario o la navegación principal.
+La solución móvil es una aplicación .NET MAUI de un solo proyecto dirigida a Android. Las páginas usan controles MAUI y lógica de interfaz en C# code-behind. App lee el giro guardado en Preferences y decide si mostrar el cuestionario o la navegación principal. La base SQLite se inicializa de forma diferida cuando una página accede por primera vez a App.Database; el cuestionario inicial no crea la base.
 
 ## Componentes
 

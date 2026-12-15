@@ -1,6 +1,6 @@
 # Modelo de datos local
 
-La base SQLite procan_local.db3 se crea en el almacenamiento privado de Android al iniciar la app. El esquema se define mediante los modelos C# de src/PROCAN.Movil/Models/; no se mantiene un segundo SQL de creación para evitar duplicar la definición.
+La base SQLite procan_local.db3 se crea en el almacenamiento privado de Android cuando el servicio LocalDatabase se usa por primera vez. El esquema se define mediante los modelos C# de src/PROCAN.Movil/Models/; no se mantiene un segundo SQL de creación para evitar duplicar la definición.
 
 ## Tablas actuales
 

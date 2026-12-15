@@ -10,7 +10,7 @@ PROCAN ayuda a pequeños puestos a anotar existencias y ventas desde un teléfon
 
 ## Estado
 
-Prototipo móvil, versión **0.2.0**. El APK de depuración se compiló correctamente en GitHub Actions sobre Linux. Falta instalarlo y probar los flujos de uso en un teléfono Android.
+Prototipo móvil, versión **0.2.0**. La compilación Android de GitHub Actions pasó en el [run #10](https://github.com/estatnerluisramosca-coder/procan-movil/actions/runs/49549716091). En un teléfono físico se reportó que la app se cierra durante el arranque; la causa todavía no está identificada y los flujos de aceptación siguen pendientes.
 
 ## Funciones implementadas en el código
 

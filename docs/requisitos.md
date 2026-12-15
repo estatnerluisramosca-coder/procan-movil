@@ -23,7 +23,7 @@ Los requisitos describen el comportamiento implementado en el código actual. La
 
 | ID | Requisito verificable | Estado |
 | --- | --- | --- |
-| RNF-01 | La solución móvil compila para Android API 36 y declara Android 6.0 (API 23) como mínimo. | Configurado; compilación pendiente |
+| RNF-01 | La solución móvil compila para Android API 36 y declara Android 6.0 (API 23) como mínimo. | Compilación verificada por GitHub Actions el 15-12-2026; prueba funcional en teléfono pendiente |
 | RNF-02 | La app no requiere conexión a un servidor para guardar y consultar registros locales. | Implementado |
 | RNF-03 | Los campos de datos validan límites de longitud, precio y cantidad antes de guardar. | Implementado |
 | RNF-04 | El APK de depuración debe instalarse y completar el flujo de cuestionario, inventario, venta e historial en un teléfono. | Pendiente de verificación |

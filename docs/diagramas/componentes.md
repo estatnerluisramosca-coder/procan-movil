@@ -2,10 +2,10 @@
 
 ~~~mermaid
 flowchart TD
-    A[App inicializa] --> B{Perfil local disponible}
+    A[App lee el giro en Preferences] --> B{¿Tipo de comercio guardado?}
     B -->|No| C[Onboarding]
     B -->|Sí| D[AppShell]
-    C --> E[Guardar giro]
+    C --> E[Guardar giro en Preferences]
     E --> D
     D --> H[Inicio]
     D --> P[Productos]
@@ -18,4 +18,4 @@ flowchart TD
     DB --> M[Modelos y reglas de negocio]
 ~~~
 
-La base se abre desde LocalDatabase y vive en el almacenamiento privado de la app.
+App.Database crea LocalDatabase y abre SQLite de forma diferida cuando una pantalla consulta o guarda datos. La selección inicial del giro se guarda en Preferences; el cuestionario no abre la base de datos.
