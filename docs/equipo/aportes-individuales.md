@@ -1,25 +1,23 @@
-# Informe de aportes individuales
+# Informe de aporte individual
 
-Completar una copia por cada integrante. Los aportes deben corresponder a trabajo real y se deben poder abrir en GitHub; no atribuir trabajo a otra persona ni usar únicamente el historial automático del repositorio como explicación.
+## Identificación
 
-## Ficha por integrante
+- **Nombre completo:** Jubal Abner Serrano Ni
+- **Usuario de GitHub:** [@estjubalabnerserranoni-bit](https://github.com/estjubalabnerserranoni-bit)
+- **Rol en el equipo:** Integrante colaborador.
 
-- **Nombre completo:** pendiente de completar por el integrante.
-- **Usuario GitHub:** pendiente de confirmar.
-- **Rol acordado por el equipo:** pendiente de confirmar.
-- **Aporte técnico principal:** describir qué problema resolvió y qué parte del sistema modificó.
-- **Enlaces de evidencia:** commits, Issues, Pull Requests o archivos concretos del repositorio.
-- **Cómo funciona su aporte:** explicar la clase, método, pantalla, regla o documento que creó/modificó.
-- **Cómo lo verificó:** indicar el comando o caso realizado y el resultado real; adjuntar evidencia pertinente.
-- **Limitaciones conocidas:** anotar lo que no pudo comprobar o completar.
-- **Preparación para la defensa:** explicar qué preguntas puede responder sobre su aporte.
+## Aporte declarado
 
-## Ejemplo de formato para la evidencia
+El integrante informa que trabajó con el equipo en la mayoría de las actividades del proyecto y que las tareas se realizaron de forma colaborativa, con una participación y carga de trabajo aproximadamente equitativas.
 
-| Evidencia | Enlace | Qué demuestra |
-| --- | --- | --- |
-| Commit / PR / Issue | Reemplazar por URL real | Describir brevemente el aporte personal |
+La contribución fue compartida con los demás integrantes durante el desarrollo de PROCAN. Para la defensa individual, Jubal debe explicar las partes concretas en las que participó y cómo se relacionan con el sistema.
 
-## Estado del equipo
+## Evidencia disponible
 
-Los nombres y la distribución oficial de responsabilidades no fueron proporcionados al preparar esta plantilla. Completarla antes de entregar. El historial de commits puede incluir automatizaciones y documentación preparada como apoyo; cada estudiante debe informar y defender únicamente sus contribuciones auténticas.
+- **Perfil de GitHub:** [estjubalabnerserranoni-bit](https://github.com/estjubalabnerserranoni-bit)
+- **Evidencia específica de PROCAN:** todavía no se han identificado en este repositorio commits, Issues o Pull Requests asociados a esta cuenta. El enlace de proyectos proporcionado apunta al repositorio [registro-hospital](https://github.com/estjubalabnerserranoni-bit/registro-hospital/projects), que es un proyecto distinto y no se presenta como evidencia de aportes a PROCAN.
+
+## Información por completar antes de la entrega
+
+Para que el informe describa y demuestre el aporte individual con más precisión, agregar al menos un ejemplo concreto del trabajo de Jubal en PROCAN (por ejemplo, una pantalla, clase, regla, documento o prueba) y un enlace a la evidencia correspondiente. No atribuir tareas o commits que realizó otro integrante.
+
